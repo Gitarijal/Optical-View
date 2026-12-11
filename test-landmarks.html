@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Optical View – Test 1: Landmark Accuracy (CelebA)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="scan.css">
+  <style>
+    .wrap { max-width: 1000px; margin: 0 auto; padding: 0 5% 60px; }
+    .card { background: white; border-radius: 22px; padding: 24px; margin-bottom: 20px; box-shadow: 0 12px 30px rgba(27,31,59,.07); }
+    .card p { margin-bottom: 10px; }
+    .pick { margin: 12px 0; padding: 12px 14px; background: var(--cream); border-radius: 14px; }
+    .pick b { display: block; margin-bottom: 4px; }
+    .pick small { color: #666; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.92rem; margin: 10px 0; }
+    th, td { border: 1px solid #e2dbd0; padding: 8px; text-align: center; }
+    th { background: var(--cream); }
+    input[type=number] { width: 110px; padding: 8px; border: 1.5px solid var(--ink); border-radius: 10px; font-family: inherit; }
+    .big-number { font-family: 'Fraunces', serif; font-size: 2.4rem; color: var(--coral); }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="logo"><span class="logo-lens"></span><span class="logo-lens"></span> Optical View</a>
+    <span class="fps">Test 1 · Landmark accuracy (NME)</span>
+  </nav>
+
+  <main class="wrap">
+    <section class="card">
+      <h2>1. Choose the <em>CelebA</em> files</h2>
+      <p>The test compares MediaPipe's points with the 5 points marked by people in CelebA
+        (two eye centres, nose tip and two mouth corners), for faces <b>with</b> and <b>without</b> glasses.
+        Photos are processed in this browser and are not saved or uploaded.</p>
+
+      <div class="pick"><b>A. Landmarks file</b><small>list_landmarks_align_celeba.csv (or .txt)</small><br>
+        <input type="file" id="lmFile" accept=".csv,.txt"></div>
+      <div class="pick"><b>B. Attributes file</b><small>list_attr_celeba.csv (or .txt) – used to find faces with glasses</small><br>
+        <input type="file" id="attrFile" accept=".csv,.txt"></div>
+      <div class="pick"><b>C. Photo folder</b><small>the img_align_celeba folder (it is large, so the browser may need a minute after you choose it)</small><br>
+        <input type="file" id="folder" webkitdirectory multiple></div>
+
+      <p>Photos per group: <input type="number" id="n" value="500" min="20" max="5000">
+        <small>(the same random photos are chosen every time, so the test can be repeated)</small></p>
+
+      <div class="actions">
+        <button class="btn-main" id="run" disabled>Run test</button>
+        <button class="btn-light" id="stop" disabled>Stop</button>
+      </div>
+      <div class="status info" id="status">Loading the AI model…</div>
+      <div class="progress" style="background:#eee"><div class="bar" id="bar"></div></div>
+    </section>
+
+    <section class="card" id="results" hidden>
+      <h2>2. <em>Results</em></h2>
+      <p>NME = average distance between MediaPipe's points and the true points, divided by the distance
+        between the two eye centres, × 100. <b>Lower is better.</b></p>
+      <div id="summary"></div>
+      <div id="table"></div>
+      <p id="stats"></p>
+      <div class="actions"><button class="btn-light" id="csv">Download CSV</button></div>
+    </section>
+  </main>
+
+  <script type="module" src="test-landmarks.js"></script>
+</body>
+</html>

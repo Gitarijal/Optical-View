@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Optical View – Test 2: Face Shape Accuracy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="scan.css">
+  <style>
+    .wrap { max-width: 1000px; margin: 0 auto; padding: 0 5% 60px; }
+    .card { background: white; border-radius: 22px; padding: 24px; margin-bottom: 20px; box-shadow: 0 12px 30px rgba(27,31,59,.07); }
+    .card p { margin-bottom: 10px; }
+    .big-number { font-family: 'Fraunces', serif; font-size: 3rem; color: var(--coral); }
+    table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+    th, td { border: 1px solid #e2dbd0; padding: 8px; text-align: center; }
+    th { background: var(--cream); }
+    td.hit { background: var(--mint); font-weight: 700; }
+    .rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 12px 0; }
+    .rules label { font-size: 0.85rem; }
+    .rules input { width: 100%; padding: 8px; border: 1.5px solid var(--ink); border-radius: 10px; font-family: inherit; }
+    input[type=file] { margin: 10px 0; }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="logo"><span class="logo-lens"></span><span class="logo-lens"></span> Optical View</a>
+    <span class="fps">Test 2 · Face shape accuracy</span>
+  </nav>
+
+  <main class="wrap">
+    <!-- Step 1: choose the dataset folder -->
+    <section class="card">
+      <h2>1. Choose the <em>dataset</em> folder</h2>
+      <p>Choose the <b>training_set</b> or <b>testing_set</b> folder of the Kaggle Face Shape Dataset.
+         Each photo's true shape is read from its folder name (Heart, Oblong, Oval, Round, Square).
+         Photos are processed in this browser and are not saved or uploaded.</p>
+      <input type="file" id="folder" webkitdirectory multiple>
+      <div class="actions">
+        <button class="btn-main" id="run" disabled>Run test</button>
+        <button class="btn-light" id="stop" disabled>Stop</button>
+      </div>
+      <div class="status info" id="status">Loading the AI model…</div>
+      <div class="progress" style="background:#eee"><div class="bar" id="bar"></div></div>
+    </section>
+
+    <!-- Step 2: results -->
+    <section class="card" id="results" hidden>
+      <h2>2. <em>Results</em></h2>
+      <p>Rules accuracy: <span class="big-number" id="acc">–</span></p>
+      <p id="modelLine" hidden>Model accuracy: <span class="big-number" id="macc">–</span></p>
+      <p id="counts"></p>
+      <h3 id="matrixTitle">Confusion matrix – rules (rows = true shape, columns = predicted shape)</h3>
+      <div id="matrix"></div>
+      <div class="actions">
+        <button class="btn-light" id="csv">Download CSV</button>
+      </div>
+    </section>
+
+    <!-- Step 3: thresholds -->
+    <section class="card" id="tuning" hidden>
+      <h2>3. Face-shape <em>thresholds</em></h2>
+      <p>Change a number and press <b>Apply</b> to see the new accuracy at once (MediaPipe does not need to run again).
+         <b>Auto-tune</b> searches for the numbers that give the best accuracy.
+         Tune on the <b>training_set</b>, then test the final numbers on the <b>testing_set</b>.</p>
+      <div class="rules" id="rules"></div>
+      <div class="actions">
+        <button class="btn-light" id="apply">Apply</button>
+        <button class="btn-main" id="tune">Auto-tune</button>
+      </div>
+      <p class="note" id="tuneNote"></p>
+    </section>
+    <!-- Step 4: learned model -->
+    <section class="card" id="training" hidden>
+      <h2>4. Train the <em>smart model</em></h2>
+      <p>The model learns from 19 face-outline numbers (16 widths from forehead to chin, length ratio,
+         chin angle and lower-face share). Train it on the <b>training_set</b> only.
+         Then choose the <b>testing_set</b> folder above and press <b>Run test</b> again (do not reload the page)
+         to see the model's real accuracy.</p>
+      <div class="actions">
+        <button class="btn-main" id="train">Train model on these photos</button>
+        <button class="btn-light" id="saveModel" disabled>Download shape-model.json</button>
+      </div>
+      <p class="note" id="trainNote"></p>
+    </section>
+  </main>
+
+  <script type="module" src="test-shape.js"></script>
+</body>
+</html>

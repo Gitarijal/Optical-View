@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Optical View – Face Scan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="scan.css">
+  <!-- Tells the browser where to download three.js from -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <!-- ===== Top bar ===== -->
+  <nav class="navbar">
+    <a href="index.html" class="logo">
+      <span class="logo-lens"></span><span class="logo-lens"></span> Optical View
+    </a>
+    <span class="fps" id="fps">FPS: – · CPU</span>
+  </nav>
+
+  <main class="layout">
+
+    <!-- ===== LEFT: camera ===== -->
+    <section class="camera-card">
+      <div class="stage" id="stage">
+        <video id="video" autoplay playsinline muted></video>
+        <canvas id="dots"></canvas>     <!-- landmark dots -->
+        <canvas id="three"></canvas>    <!-- 3D glasses -->
+      </div>
+      <div class="status info" id="status">Loading the AI model…</div>
+      <div class="progress"><div class="bar" id="bar"></div></div>
+      <label class="toggle"><input type="checkbox" id="showDots" checked> Show face points</label>
+    </section>
+
+    <!-- ===== RIGHT: results panel ===== -->
+    <aside class="panel">
+      <h2>Your <em>measurements</em></h2>
+      <div class="measures">
+        <div class="m"><span>PD</span><b id="pd">–</b></div>
+        <div class="m"><span>Face width</span><b id="fw">–</b></div>
+        <div class="m"><span>Nose bridge</span><b id="nb">–</b></div>
+        <div class="m shape"><span>Face shape</span><b id="shape">–</b></div>
+      </div>
+      <div class="why" id="why" hidden></div>
+
+      <h2>Recommended <em>frames</em></h2>
+      <p class="note" id="recNote">Your frames will appear here after the scan.</p>
+      <div id="recs"></div>
+
+      <div id="moreBox" hidden>
+        <h2>More <em>frames</em> to try</h2>
+        <div class="more" id="more"></div>
+      </div>
+
+      <div class="actions">
+        <button class="btn-light" id="again">Scan again</button>
+        <button class="btn-main" id="finish" disabled>Show results →</button>
+      </div>
+      <p class="privacy">🔒 Video is processed in your browser and never saved.</p>
+    </aside>
+  </main>
+
+  <!-- ===== Final results (pop-up) ===== -->
+  <div class="modal" id="modal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>Your Optical View <em>results</em></h2>
+        <canvas id="snapshot" class="snapshot"></canvas>
+      </div>
+      <p class="snap-note">🔒 The photo is shown only on this screen. It is not saved and is deleted when you close this window.</p>
+      <div id="summary"></div>
+      <p class="print-gdpr">Results only: no image of the customer is included (UK GDPR data minimisation).</p>
+      <p class="note">Measurements are estimates based on the average iris size (11.7 mm).
+        Please confirm your PD with an optician before ordering lenses.</p>
+      <div class="actions">
+        <button class="btn-light" id="pdfNoPhoto">Save PDF – results only</button>
+        <button class="btn-light" id="pdfPhoto">Save PDF with photo</button>
+        <button class="btn-main" id="close">Back to try-on</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="scan.js"></script>
+</body>
+</html>

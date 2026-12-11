@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Optical View – See Yourself Clearly</title>
+  <!-- Fonts: Fraunces (elegant headings) + DM Sans (body text) -->
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== 1. NAVIGATION ===== -->
+  <nav class="navbar">
+    <div class="logo">
+      <span class="logo-lens"></span><span class="logo-lens"></span>
+      Optical View
+    </div>
+    <ul class="nav-links">
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#shapes">Face shapes</a></li>
+      <li><a href="#focus">Why us</a></li>
+      <li><a href="#privacy">Privacy</a></li>
+    </ul>
+    <a href="scan.html" class="nav-btn">Start scan</a>
+  </nav>
+
+  <!-- ===== 2. HERO ===== -->
+  <header class="hero">
+    <div class="hero-text">
+      <p class="tag">● AI eyewear advisor · 100% free</p>
+      <h1>Frames that fit <em>you</em>, not just your style.</h1>
+      <p class="subtitle">
+        Optical View reads 478 points on your face through your webcam, measures you
+        in millimetres and shows the frames made for your face shape.
+      </p>
+      <div class="hero-buttons">
+        <button class="btn-main" onclick="location.href='scan.html'">Start Face Scan <span>→</span></button>
+        <a href="#how" class="btn-link">See how it works</a>
+      </div>
+    </div>
+
+    <!-- Animated "scanner" card (dots drawn by JavaScript below) -->
+    <div class="scanner">
+      <div class="scanner-top"><span class="rec"></span> EXAMPLE RESULT</div>
+      <svg id="face" viewBox="0 0 300 360"></svg>
+      <div class="scan-line"></div>
+      <div class="label l1">PD <b>63 mm</b></div>
+      <div class="label l2">Face shape <b>Oval</b></div>
+      <div class="label l3">Width <b>138 mm</b></div>
+      <div class="corner c1"></div><div class="corner c2"></div>
+      <div class="corner c3"></div><div class="corner c4"></div>
+    </div>
+  </header>
+
+  <!-- ===== 3. MOVING STRIP ===== -->
+  <div class="marquee">
+    <div class="marquee-track">
+      <span>Round ✦ Oval ✦ Square ✦ Heart ✦ Oblong ✦ Aviator ✦ Cat-eye ✦ Wayfarer ✦ </span>
+      <span>Round ✦ Oval ✦ Square ✦ Heart ✦ Oblong ✦ Aviator ✦ Cat-eye ✦ Wayfarer ✦ </span>
+    </div>
+  </div>
+
+  <!-- ===== 4. EYE CHART (hover to focus) ===== -->
+  <section id="focus" class="chart-section">
+    <div class="chart-text">
+      <h2>Choosing glasses feels <em>blurry?</em></h2>
+      <p>Too many frames, no idea what suits you. Move your mouse over the chart and
+         watch it come into focus. That is what Optical View does for your choice.</p>
+    </div>
+    <div class="eye-chart">
+      <div class="row r1">E</div>
+      <div class="row r2">F P</div>
+      <div class="row r3">T O Z</div>
+      <div class="row r4">L P E D</div>
+      <div class="row r5">F I T Y O U</div>
+      <p class="hint">hover to focus</p>
+    </div>
+  </section>
+
+  <!-- ===== 5. HOW IT WORKS ===== -->
+  <section id="how" class="steps-section">
+    <h2>Four steps to your <em>perfect pair</em></h2>
+    <div class="steps">
+      <div class="step"><span class="num">01</span><h3>Allow camera</h3><p>Your webcam opens safely inside the browser.</p></div>
+      <div class="step"><span class="num">02</span><h3>AI face scan</h3><p>MediaPipe finds 478 landmarks on your face.</p></div>
+      <div class="step"><span class="num">03</span><h3>Measure</h3><p>Your iris works as a ruler to measure PD and width in mm.</p></div>
+      <div class="step"><span class="num">04</span><h3>Try on in 3D</h3><p>See the recommended frames live on your face.</p></div>
+    </div>
+  </section>
+
+  <!-- ===== 5b. FIVE FACE SHAPES ===== -->
+  <section id="shapes" class="shapes-section">
+    <h2>Which of the <em>5 face shapes</em> are you?</h2>
+    <p class="section-sub">Optical View measures your face and matches it to one of these shapes.</p>
+    <div class="shapes">
+      <div class="shape">
+        <svg viewBox="0 0 100 120"><ellipse cx="50" cy="60" rx="34" ry="46"/></svg>
+        <h3>Oval</h3>
+        <p>Balanced, a little longer than wide.</p>
+        <span class="best">Best: most frames</span>
+      </div>
+      <div class="shape">
+        <svg viewBox="0 0 100 120"><circle cx="50" cy="60" r="40"/></svg>
+        <h3>Round</h3>
+        <p>Soft curves, width and length similar.</p>
+        <span class="best">Best: square, rectangle</span>
+      </div>
+      <div class="shape">
+        <svg viewBox="0 0 100 120"><rect x="14" y="18" width="72" height="84" rx="14"/></svg>
+        <h3>Square</h3>
+        <p>Strong jaw, wide forehead.</p>
+        <span class="best">Best: round, oval</span>
+      </div>
+      <div class="shape">
+        <svg viewBox="0 0 100 120"><path d="M14 32 Q14 14 50 14 Q86 14 86 32 Q86 72 50 108 Q14 72 14 32Z"/></svg>
+        <h3>Heart</h3>
+        <p>Wide forehead, narrow chin.</p>
+        <span class="best">Best: aviator, light rims</span>
+      </div>
+      <div class="shape">
+        <svg viewBox="0 0 100 120"><rect x="24" y="6" width="52" height="108" rx="26"/></svg>
+        <h3>Oblong</h3>
+        <p>Long face, straight cheeks.</p>
+        <span class="best">Best: tall, oversized</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 6. NUMBERS ===== -->
+  <section class="stats">
+    <div><span class="big">478</span><p>face points tracked</p></div>
+    <div><span class="big">11.7<small>mm</small></span><p>iris used as a ruler</p></div>
+    <div><span class="big">5</span><p>face shapes detected</p></div>
+    <div><span class="big">0</span><p>photos ever saved</p></div>
+  </section>
+
+  <!-- ===== 7. PRIVACY + CALL TO ACTION ===== -->
+  <section id="privacy" class="cta">
+    <h2>Your face stays <em>yours.</em></h2>
+    <p>Every video frame is processed inside your own browser and thrown away. Nothing is uploaded. No account needed.</p>
+    <button class="btn-main" onclick="location.href='scan.html'">Find my frames <span>→</span></button>
+  </section>
+
+  <footer>
+    <p>© 2026 Optical View · MSc Computer Science Project · Ravensbourne University London</p>
+  </footer>
+
+  <!-- ===== Small JavaScript: draws the dotted face in the scanner ===== -->
+  <script>
+    const svg = document.getElementById('face');
+    function dot(x, y, r, cls) {
+      const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', r);
+      if (cls) c.setAttribute('class', cls);
+      c.style.animationDelay = (Math.random() * 3).toFixed(2) + 's';   // twinkle at different times
+      svg.appendChild(c);
+    }
+    // Face outline: rings of dots in an oval
+    for (let ring = 1; ring <= 5; ring++) {
+      const n = ring * 12;
+      for (let i = 0; i < n; i++) {
+        const a = (i / n) * Math.PI * 2;
+        dot(150 + Math.cos(a) * 24 * ring, 180 + Math.sin(a) * 30 * ring, 1.8);
+      }
+    }
+    // Eyes and iris (iris in coral, like MediaPipe points 468–477)
+    [[105, 160], [195, 160]].forEach(([x, y]) => {
+      for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2; dot(x + Math.cos(a) * 22, y + Math.sin(a) * 11, 2); }
+      dot(x, y, 5, 'iris');
+    });
+    // Nose and mouth
+    for (let i = 0; i < 6; i++) dot(150, 165 + i * 12, 2);
+    for (let i = 0; i < 12; i++) { const a = Math.PI * (i / 11); dot(150 - Math.cos(a) * 34, 262 + Math.sin(a) * 10, 2); }
+  </script>
+</body>
+</html>
